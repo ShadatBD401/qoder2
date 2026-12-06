@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Shadat Hossain</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="admin-body">
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen" style="display: none;">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <span class="logo-bracket">&lt;</span>
+                    <span class="logo-text">SH</span>
+                    <span class="logo-bracket">/&gt;</span>
+                </div>
+                <h1>Admin Panel</h1>
+                <p>Enter your credentials to access the admin dashboard</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email"
+                            placeholder="admin@example.com" required autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password"
+                            placeholder="Enter password" required autocomplete="current-password">
+                        <button type="button" class="password-toggle" id="passwordToggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Sign In</span>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Website</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard hidden">
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <span class="logo-bracket">&lt;</span>
+                    <span class="logo-text">SH</span>
+                    <span class="logo-bracket">/&gt;</span>
+                </div>
+                <span class="sidebar-title">Admin</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main</span>
+                    <a href="#" class="sidebar-link active" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="tickets">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>Tickets</span>
+                        <span class="nav-badge" id="ticketsBadge">0</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <span class="nav-section-title">Content</span>
+                    <a href="#" class="sidebar-link" data-page="posts">
+                        <i class="fas fa-blog"></i>
+                        <span>Blog Posts</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="gallery">
+                        <i class="fas fa-images"></i>
+                        <span>Gallery</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="videos">
+                        <i class="fas fa-video"></i>
+                        <span>POC Videos</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="projects">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Projects</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="certifications">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certifications</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="education">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Education</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="experience">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Experience</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="hero">
+                        <i class="fas fa-star"></i>
+                        <span>Hero & Stats</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="about">
+                        <i class="fas fa-user-circle"></i>
+                        <span>About & Interests</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="contact-info">
+                        <i class="fas fa-address-book"></i>
+                        <span>Contact Cards</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="matrix">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Skill Matrix</span>
+                    </a>   
+                    <a href="#" class="sidebar-link" data-page="skills">
+                        <i class="fas fa-cogs"></i>
+                        <span>Skills</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="notes">
+                        <i class="fas fa-sticky-note"></i>
+                        <span>Notes & Reading</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <span class="nav-section-title">System</span>
+                    <a href="#" class="sidebar-link" data-page="activity">
+                        <i class="fas fa-history"></i>
+                        <span>Activity Log</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="../tools/" class="sidebar-link" target="_blank" rel="noopener">
+                        <i class="fas fa-toolbox"></i>
+                        <span>Network Tools</span>
+                    </a>
+                    <a href="../index.html" class="sidebar-link" target="_blank" rel="noopener">
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                        <span>View Site</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="admin-info">
+                    <div class="admin-avatar" id="adminSidebarAvatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="admin-details">
+                        <span class="admin-name" id="adminName">Administrator</span>
+                        <span class="admin-role">Super Admin</span>
+                    </div>
+                </div>
+                <button class="btn btn-outline btn-sm" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="admin-main">
+            
+            <!-- Top Bar -->
+            <header class="admin-topbar">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="topbar-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search..." id="globalSearch">
+                </div>
+                <div class="topbar-live">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span class="live-label">Systems operational</span>
+                    <span class="live-clock" id="topbarClock">--:--</span>
+                </div>
+                <div class="topbar-actions">
+                    <a href="index.html" class="topbar-btn" title="View Website">
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <button class="topbar-btn" id="refreshBtn" title="Refresh">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <div class="topbar-user">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Page -->
+            <div class="admin-page active" id="page-dashboard">
+
+                <!-- Command hero -->
+                <section class="dash-hero">
+                    <div class="dash-hero-copy">
+                        <span class="dash-eyebrow"><span class="live-dot" aria-hidden="true"></span> Command center · live</span>
+                        <h1 id="dashGreeting">Welcome back</h1>
+                        <p class="dash-hero-sub">
+                            <span id="dashDate">—</span>
+                            <span class="dash-hero-sep" aria-hidden="true">·</span>
+                            Every ticket, post and project, in one place.
+                        </p>
+                        <div class="dash-hero-actions">
+                            <button type="button" class="btn btn-primary" data-quick="new-post">
+                                <i class="fas fa-pen-nib"></i> Write a post
+                            </button>
+                            <button type="button" class="btn btn-outline" data-quick="new-project">
+                                <i class="fas fa-plus"></i> New project
+                            </button>
+                            <a class="btn btn-outline" href="index.html" target="_blank" rel="noopener">
+                                <i class="fas fa-arrow-up-right-from-square"></i> View site
+                            </a>
+                        </div>
+                    </div>
+                    <div class="dash-hero-panel" aria-label="Live summary">
+                        <div class="dash-hero-stat">
+                            <span>Tickets today</span>
+                            <strong id="dashTodayTickets">0</strong>
+                        </div>
+                        <div class="dash-hero-stat">
+                            <span>Pending replies</span>
+                            <strong id="dashPendingTickets">0</strong>
+                        </div>
+                        <div class="dash-hero-stat">
+                            <span>Last admin action</span>
+                            <strong id="dashLastActivity">—</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- KPI grid -->
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Stats will be dynamically loaded -->
+                </div>
+
+                <div class="dash-grid">
+                    <div class="dash-col dash-col-main">
+                        <!-- Recent Tickets -->
+                        <div class="dashboard-section dash-panel">
+                            <div class="section-header-inline">
+                                <div>
+                                    <h2>Recent Tickets</h2>
+                                    <p class="dash-panel-sub">Latest messages from the contact form</p>
+                                </div>
+                                <a href="#" class="btn btn-outline btn-sm" data-page="tickets">View all</a>
+                            </div>
+                            <div class="tickets-list" id="recentTickets">
+                                <!-- Recent tickets will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="dash-col dash-col-side">
+                        <!-- Activity -->
+                        <div class="dashboard-section dash-panel">
+                            <div class="section-header-inline">
+                                <div>
+                                    <h2>Live Activity</h2>
+                                    <p class="dash-panel-sub">Admin actions, newest first</p>
+                                </div>
+                            </div>
+                            <div class="activity-list" id="recentActivity">
+                                <!-- Activity will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Content snapshot -->
+                        <div class="dashboard-section dash-panel">
+                            <div class="section-header-inline">
+                                <div>
+                                    <h2>Content Snapshot</h2>
+                                    <p class="dash-panel-sub">Published on the public site</p>
+                                </div>
+                            </div>
+                            <div class="content-snapshot" id="contentSnapshot"></div>
+                        </div>
+
+                        <!-- Quick actions -->
+                        <div class="dashboard-section dash-panel">
+                            <div class="section-header-inline">
+                                <div>
+                                    <h2>Quick Actions</h2>
+                                    <p class="dash-panel-sub">Jump straight to the work</p>
+                                </div>
+                            </div>
+                            <div class="quick-actions">
+                                <button type="button" class="quick-action" data-quick="new-post">
+                                    <span class="quick-action-icon"><i class="fas fa-pen-nib"></i></span>
+                                    <span><strong>New post</strong><small>Learning article</small></span>
+                                </button>
+                                <button type="button" class="quick-action" data-quick="new-project">
+                                    <span class="quick-action-icon"><i class="fas fa-project-diagram"></i></span>
+                                    <span><strong>New project</strong><small>Infrastructure work</small></span>
+                                </button>
+                                <button type="button" class="quick-action" data-quick="new-cert">
+                                    <span class="quick-action-icon"><i class="fas fa-certificate"></i></span>
+                                    <span><strong>New certification</strong><small>Training record</small></span>
+                                </button>
+                                <button type="button" class="quick-action" data-quick="settings">
+                                    <span class="quick-action-icon"><i class="fas fa-sliders"></i></span>
+                                    <span><strong>Site settings</strong><small>Theme, storage, keys</small></span>
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+            
+            <!-- Tickets Page -->
+            <div class="admin-page" id="page-tickets">
+                <div class="page-header">
+                    <h1>Ticket Management</h1>
+                    <p>Manage and respond to visitor inquiries.</p>
+                </div>
+                
+                <!-- Ticket Stats -->
+                <div class="ticket-stats" id="ticketStats">
+                    <!-- Stats will be loaded here -->
+                </div>
+                
+                <!-- Filters -->
+                <div class="ticket-filters">
+                    <div class="filter-buttons" id="ticketFilterButtons">
+                        <button class="filter-btn active" data-status="all">All</button>
+                        <button class="filter-btn" data-status="open">Open</button>
+                        <button class="filter-btn" data-status="pending">Pending</button>
+                        <button class="filter-btn" data-status="in_progress">In Progress</button>
+                        <button class="filter-btn" data-status="resolved">Resolved</button>
+                        <button class="filter-btn" data-status="closed">Closed</button>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="ticketSearch" placeholder="Search tickets...">
+                    </div>
+                </div>
+                
+                <!-- Tickets List -->
+                <div class="tickets-container" id="ticketsContainer">
+                    <!-- Tickets will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Blog Posts Page -->
+            <div class="admin-page" id="page-posts">
+                <div class="page-header">
+                    <div>
+                        <h1>Blog Posts</h1>
+                        <p>Create and manage learning articles.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newPostBtn">
+                        <i class="fas fa-plus"></i>
+                        New Post
+                    </button>
+                </div>
+                
+                <div class="posts-container" id="postsContainer">
+                    <!-- Posts will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Projects Page -->
+            <div class="admin-page" id="page-projects">
+                <div class="page-header">
+                    <div>
+                        <h1>Projects</h1>
+                        <p>Manage your portfolio projects.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newProjectBtn">
+                        <i class="fas fa-plus"></i>
+                        New Project
+                    </button>
+                </div>
+                
+                <div class="items-container" id="projectsContainer">
+                    <!-- Projects will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Certifications Page -->
+            <div class="admin-page" id="page-certifications">
+                <div class="page-header">
+                    <div>
+                        <h1>Certifications</h1>
+                        <p>Manage your certifications and training records.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newCertBtn">
+                        <i class="fas fa-plus"></i>
+                        New Certification
+                    </button>
+                </div>
+                
+                <div class="items-container" id="certsContainer">
+                    <!-- Certifications will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Skills Page -->
+            <div class="admin-page" id="page-skills">
+                <div class="page-header">
+                    <div>
+                        <h1>Skills</h1>
+                        <p>Manage your technical competencies.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newSkillBtn">
+                        <i class="fas fa-plus"></i>
+                        New Skill
+                    </button>
+                </div>
+                
+                <div class="items-container" id="skillsContainer">
+                    <!-- Skills will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Education Page -->
+            <div class="admin-page" id="page-education">
+                <div class="page-header">
+                    <div>
+                        <h1>Education</h1>
+                        <p>Manage academic history. Drag to reorder.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newEduBtn">
+                        <i class="fas fa-plus"></i> New Entry
+                    </button>
+                </div>
+                <div class="items-container" id="educationContainer"></div>
+            </div>
+            
+            <!-- Experience Page -->
+            <div class="admin-page" id="page-experience">
+                <div class="page-header">
+                    <div>
+                        <h1>Experience</h1>
+                        <p>Manage professional timeline. Drag to reorder.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newExpBtn">
+                        <i class="fas fa-plus"></i> New Entry
+                    </button>
+                </div>
+                <div class="items-container" id="experienceContainer"></div>
+            </div>
+            
+            <!-- Hero & Stats Page -->
+            <div class="admin-page" id="page-hero">
+                <div class="page-header">
+                    <h1>Hero & Stats</h1>
+                    <p>Edit the four animated counters shown in the hero section.</p>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-section">
+                        <h2>Hero Stats</h2>
+                        <div id="heroStatsContainer"></div>
+                        <button class="btn btn-primary" id="addHeroStatBtn" style="margin-top:1rem;">
+                            <i class="fas fa-plus"></i> Add Stat
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- About & Interests Page -->
+            <div class="admin-page" id="page-about">
+                <div class="page-header">
+                    <h1>About & Interests</h1>
+                    <p>Edit domain labels and interest tags.</p>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-section">
+                        <h2>About Domains</h2>
+                        <div id="aboutDomainsContainer"></div>
+                    </div>
+                    <div class="settings-section">
+                        <h2>Interest Tags</h2>
+                        <div id="interestTagsContainer"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Cards Page -->
+            <div class="admin-page" id="page-contact-info">
+                <div class="page-header">
+                    <div>
+                        <h1>Contact Cards</h1>
+                        <p>The cards shown on the left of the contact form. Drag to reorder.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newContactCardBtn">
+                        <i class="fas fa-plus"></i> New Card
+                    </button>
+                </div>
+                <div class="items-container" id="contactCardsContainer"></div>
+            </div>
+            
+            <!-- Skill Matrix Page -->
+            <div class="admin-page" id="page-matrix">
+                <div class="page-header">
+                    <div>
+                        <h1>Skill Proficiency Matrix</h1>
+                        <p>The percentage bars under Technical Skills. Drag to reorder.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newMatrixBtn">
+                        <i class="fas fa-plus"></i> New Bar
+                    </button>
+                </div>
+                <div class="items-container" id="matrixContainer"></div>
+            </div>
+
+            <!-- Notes & Reading Page -->
+            <div class="admin-page" id="page-notes">
+                <div class="page-header">
+                    <div>
+                        <h1>Notes & Reading</h1>
+                        <p>Create rich-text notes and book highlights. Visitors see read-only view.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newNoteBtn">
+                        <i class="fas fa-plus"></i>
+                        New Note
+                    </button>
+                </div>
+                <div class="items-container" id="notesAdminContainer"></div>
+            </div>            
+            
+            <!-- Activity Log Page -->
+            <div class="admin-page" id="page-activity">
+                <div class="page-header">
+                    <h1>Activity Log</h1>
+                    <p>Track all admin actions and system events.</p>
+                </div>
+                
+                <div class="activity-container" id="activityContainer">
+                    <!-- Activity will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Gallery Page -->
+            <div class="admin-page" id="page-gallery">
+                <div class="page-header">
+                    <div>
+                        <h1>Gallery</h1>
+                        <p>Manage photos and videos shown on the public Gallery section.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newGalleryBtn">
+                        <i class="fas fa-plus"></i>
+                        New Item
+                    </button>
+                </div>
+                <div class="items-container" id="galleryContainer"></div>
+            </div>
+
+            <!-- POC Videos Page -->
+            <div class="admin-page" id="page-videos">
+                <div class="page-header">
+                    <div>
+                        <h1>Bug Bounty POC Videos</h1>
+                        <p>Upload proof-of-concept videos. Visitors can watch, only admin can edit.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newVideoBtn">
+                        <i class="fas fa-plus"></i>
+                        New Video
+                    </button>
+                </div>
+                <div class="items-container" id="videosContainer"></div>
+            </div>
+
+            
+            <!-- Settings Page -->
+            <div class="admin-page" id="page-settings">
+                <div class="page-header">
+                    <h1>Settings</h1>
+                    <p>Configure your admin panel preferences.</p>
+                </div>
+                
+                <div class="settings-container">
+
+                    <!-- Profile Settings -->
+                    <div class="settings-section">
+                        <h2>Profile Settings</h2>
+
+                        <!-- Navbar avatar image -->
+                        <div class="setting-item profile-upload-section">
+                            <div class="setting-info">
+                                <h4>Navbar Avatar Picture</h4>
+                                <p>Small round picture in the top-left navbar (falls back to the &lt;SH/&gt; logo if empty)</p>
+                            </div>
+                            <div class="profile-upload-container">
+                                <div class="profile-preview" id="profilePreview">
+                                    <span class="nav-avatar-logo" style="font-size: 0.75rem; color: var(--text-muted);">
+                                        <span class="logo-bracket">&lt;</span><span class="logo-text">SH</span><span class="logo-bracket">/&gt;</span>
+                                    </span>
+                                </div>
+                                <input type="file" id="profileImageInput" accept="image/*" hidden>
+                                <button class="btn btn-outline btn-sm" onclick="document.getElementById('profileImageInput').click()">
+                                    <i class="fas fa-upload"></i> Upload
+                                </button>
+                                <button class="btn btn-danger btn-sm" id="removeProfileBtn">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hero terminal big image -->
+                        <div class="setting-item profile-upload-section">
+                            <div class="setting-info">
+                                <h4>Hero Terminal Picture</h4>
+                                <p>Big round picture floating over the terminal on the hero section</p>
+                            </div>
+                            <div class="profile-upload-container">
+                                <div class="profile-preview" id="heroImagePreview">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <input type="file" id="heroImageInput" accept="image/*" hidden>
+                                <button class="btn btn-outline btn-sm" onclick="document.getElementById('heroImageInput').click()">
+                                    <i class="fas fa-upload"></i> Upload
+                                </button>
+                                <button class="btn btn-danger btn-sm" id="removeHeroImageBtn">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Display Name</h4>
+                                <p>Your name shown on the website</p>
+                            </div>
+                            <input type="text" class="setting-input" id="settingDisplayName" value="Shadat Hossain">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Professional Title</h4>
+                                <p>Your role / title</p>
+                            </div>
+                            <input type="text" class="setting-input" id="settingTitle" value="Network & Security Engineer">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Tagline / Badge Text</h4>
+                                <p>Short status text shown in hero badge</p>
+                            </div>
+                            <input type="text" class="setting-input" id="settingTagline" value="Available for opportunities">
+                        </div>
+                    </div>
+
+                    <!-- NEW: Social Media Links -->
+                    <div class="settings-section">
+                        <h2>Social Media Links</h2>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4><i class="fab fa-github"></i> GitHub</h4></div>
+                            <input type="url" class="setting-input" id="settingGithub" placeholder="https://github.com/username">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4><i class="fab fa-linkedin"></i> LinkedIn</h4></div>
+                            <input type="url" class="setting-input" id="settingLinkedin" placeholder="https://linkedin.com/in/username">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4><i class="fab fa-twitter"></i> Twitter / X</h4></div>
+                            <input type="url" class="setting-input" id="settingTwitter" placeholder="https://twitter.com/username">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4><i class="fab fa-facebook"></i> Facebook</h4></div>
+                            <input type="url" class="setting-input" id="settingFacebook" placeholder="https://facebook.com/username">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4><i class="fab fa-whatsapp"></i> WhatsApp</h4></div>
+                            <input type="url" class="setting-input" id="settingWhatsapp" placeholder="https://wa.me/8801XXXXXXXXX">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4><i class="fas fa-envelope"></i> Email</h4></div>
+                            <input type="email" class="setting-input" id="settingEmail" placeholder="your@email.com">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4><i class="fas fa-phone"></i> Phone</h4></div>
+                            <input type="tel" class="setting-input" id="settingPhone" placeholder="+880 1XXX XXXXXX">
+                        </div>
+                    </div>
+
+                    <!-- Storage / integrations -->
+                    <div class="settings-section">
+                        <h2>Storage &amp; Integrations</h2>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4><i class="fab fa-google-drive"></i> Google Drive API Key</h4>
+                                <p>Public browser key used by the gallery's Drive fallback. Restrict it to your site's HTTP referrers in Google Cloud Console.</p>
+                            </div>
+                            <input type="password" class="setting-input" id="settingGoogleApiKey"
+                                   placeholder="AIza..." autocomplete="off">
+                        </div>
+                    </div>
+
+                    <!-- NEW: CV / Resume -->
+                    <div class="settings-section">
+                        <h2>CV / Resume</h2>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>CV File</h4>
+                                <p>Upload your CV (PDF recommended)</p>
+                            </div>
+                            <div class="profile-upload-container">
+                                <input type="file" id="cvFileInput" accept=".pdf,.doc,.docx" hidden>
+                                <button class="btn btn-outline btn-sm" onclick="document.getElementById('cvFileInput').click()">
+                                    <i class="fas fa-upload"></i> Upload CV
+                                </button>
+                                <span id="cvFileName" style="font-size: 0.875rem; color: var(--text-muted);">No file uploaded</span>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4>CV Button Text</h4></div>
+                            <input type="text" class="setting-input" id="settingCvButtonText" value="View CV">
+                        </div>
+                    </div>
+       
+                    <div class="settings-section">
+                        <h2>General Settings</h2>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Site Title</h4>
+                                <p>The title displayed on the website</p>
+                            </div>
+                            <input type="text" class="setting-input" id="settingSiteTitle" value="Shadat Hossain">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Site Description</h4>
+                                <p>Meta description for search engines</p>
+                            </div>
+                            <input type="text" class="setting-input" id="settingSiteDesc" value="Network & Security Engineer Portfolio">
+                        </div>
+                    </div>
+
+                    <!-- Theme Settings -->
+                    <div class="settings-section">
+                        <h2>Theme</h2>
+                        <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: var(--space-md);">
+                            Choose the default theme visitors see. Users can still switch their own theme.
+                        </p>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Default Theme</h4>
+                                <p>Applies on first visit and when a visitor hasn't chosen a theme</p>
+                            </div>
+                            <select class="setting-input" id="settingDefaultTheme">
+                                <option value="dark">Dark</option>
+                                <option value="light">Light</option>
+                                <option value="ocean">Ocean</option>
+                                <option value="forest">Forest</option>
+                                <option value="sunset">Sunset</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- NEW: Section Visibility -->
+                    <div class="settings-section">
+                        <h2>Section Visibility</h2>
+                        <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: var(--space-md);">
+                            Toggle sections to show or hide them from visitors on the public site.
+                        </p>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4>About</h4></div>
+                            <label class="toggle-switch"><input type="checkbox" id="vis_about" checked><span class="toggle-slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4>Experience</h4></div>
+                            <label class="toggle-switch"><input type="checkbox" id="vis_experience" checked><span class="toggle-slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4>Technical Skills</h4></div>
+                            <label class="toggle-switch"><input type="checkbox" id="vis_technical" checked><span class="toggle-slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4>Projects</h4></div>
+                            <label class="toggle-switch"><input type="checkbox" id="vis_projects" checked><span class="toggle-slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4>Certifications</h4></div>
+                            <label class="toggle-switch"><input type="checkbox" id="vis_certifications" checked><span class="toggle-slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4>Education</h4></div>
+                            <label class="toggle-switch"><input type="checkbox" id="vis_education" checked><span class="toggle-slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4>Learning / Blog</h4></div>
+                            <label class="toggle-switch"><input type="checkbox" id="vis_learning" checked><span class="toggle-slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4>Gallery</h4></div>
+                            <label class="toggle-switch"><input type="checkbox" id="vis_gallery" checked><span class="toggle-slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4>Contact</h4></div>
+                            <label class="toggle-switch"><input type="checkbox" id="vis_contact" checked><span class="toggle-slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><h4>Notes & Reading</h4></div>
+                            <label class="toggle-switch"><input type="checkbox" id="vis_notes" checked><span class="toggle-slider"></span></label>
+                        </div>   
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h2>Ticket Settings</h2>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Auto-Reply</h4>
+                                <p>Send automatic reply when ticket is created</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="settingAutoReply" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Notification Email</h4>
+                                <p>Email to receive ticket notifications</p>
+                            </div>
+                            <input type="email" class="setting-input" id="settingNotifyEmail" value="admin@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h2>Data Management</h2>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Export Data</h4>
+                                <p>Download all data as JSON</p>
+                            </div>
+                            <button class="btn btn-outline" id="exportDataBtn">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+                        <div class="setting-item danger">
+                            <div class="setting-info">
+                                <h4>Reset All Data</h4>
+                                <p>Delete all data and restore defaults</p>
+                            </div>
+                            <button class="btn btn-danger" id="resetDataBtn">
+                                <i class="fas fa-trash"></i>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle"></h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->    
+    <script src="js/utils.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/site-settings-loader.js"></script>   <!-- ✅ ADD -->
+    <script src="js/gdrive-config.js"></script>
+    <script src="js/github-content.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/tickets.js"></script>
+    <script src="js/blog.js"></script>
+    <script src="js/features.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+    <script src="js/photo-editor.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/admin-features.js"></script>
+</body>
+</html>
