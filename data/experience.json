@@ -1,0 +1,22 @@
+[
+  {
+    "id": "exp-1",
+    "date": "July 2026 – Present",
+    "badge": "Current",
+    "title": "Assistant NOC Engineer",
+    "company": "Duronto Internet | Nikunjo, Khilkhet",
+    "bullets": "Provided professional customer support and managed core network operations.|Troubleshot latency, packet loss, intermittent connection, and high ping issues.|Configured VLAN tagging/untagging, ONU/ONT signal checks, and customer PPPoE/Wi-Fi routers.|Used Ping and Traceroute for diagnosis and escalated complex faults to senior NOC teams.",
+    "tags": "NOC Operations|VLAN|PPPoE|OLT Configure|Troubleshooting",
+    "order": 0
+  },
+  {
+    "id": "exp-2",
+    "date": "2024 – 2025",
+    "badge": "Research",
+    "title": "Independent Security Researcher",
+    "company": "HackerOne • Bugcrowd • Intigriti • YesWeHack",
+    "bullets": "Reported 100+ Low–Critical vulnerabilities through bug bounty and responsible disclosure.|Tested Web/API security covering XSS, IDOR, SSRF, CSRF, and Authentication Bypasses.|Leveraged Burp Suite, Nmap, Nuclei, SQLMap, and ffuf for advanced vulnerability validation.|Developed proof-of-concept exploits and remediation recommendations.",
+    "tags": "Bug Bounty|Web Security|API Testing|Vulnerability Research",
+    "order": 1
+  }
+]

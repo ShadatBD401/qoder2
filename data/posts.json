@@ -1,0 +1,45 @@
+[
+  {
+    "id": "post-1",
+    "title": "Routing & Switching Foundations",
+    "summary": "Subnetting → VLANs → trunking → inter-VLAN routing → dynamic routing → ACL validation.",
+    "content": "Complete guide covering the fundamentals of routing and switching...",
+    "category": "network",
+    "emoji": "🌐",
+    "createdAt": "2026-10-11T17:32:59.602Z",
+    "order": 0,
+    "views": 1,
+    "hidden": false
+  },
+  {
+    "id": "post-2",
+    "title": "Windows & Linux Administration",
+    "summary": "Identity, DNS/DHCP, Group Policy, Linux permissions, storage and file services.",
+    "content": "Comprehensive overview of system administration across Windows and Linux...",
+    "category": "system",
+    "emoji": "🖥️",
+    "createdAt": "2026-10-10T17:32:59.602Z",
+    "order": 1,
+    "hidden": false
+  },
+  {
+    "id": "post-3",
+    "title": "Web & API Security Testing",
+    "summary": "HTTP → authorization → input handling → business logic → responsible reporting.",
+    "content": "Methodology for authorized web and API security testing...",
+    "category": "cybersecurity",
+    "emoji": "🔒",
+    "createdAt": "2026-10-09T17:32:59.602Z",
+    "order": 2
+  },
+  {
+    "id": "post-4",
+    "title": "Cloud Infrastructure Basics",
+    "summary": "Introduction to cloud computing concepts, virtualization and modern infrastructure.",
+    "content": "Understanding cloud computing from the ground up...",
+    "category": "cloud",
+    "emoji": "☁️",
+    "createdAt": "2026-10-08T17:32:59.602Z",
+    "order": 3
+  }
+]

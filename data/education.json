@@ -1,0 +1,52 @@
+[
+  {
+    "id": "edu-1",
+    "icon": "fa-laptop-code",
+    "year": "2025 - 2026",
+    "title": "Diploma in Network Solution & System Administration",
+    "institution": "IsDB-BISEW IT Scholarship Programme",
+    "grade": "788 Hours",
+    "modules": "Hardware Fundamentals|Data Communication I & II|Windows 11 & Server 2019|Networking & Identity|Red Hat Linux I-III",
+    "order": 0
+  },
+  {
+    "id": "edu-2",
+    "icon": "fa-university",
+    "year": "2024",
+    "title": "Master's (MA) in Islamic Studies",
+    "institution": "Govt. Titumir College",
+    "grade": "CGPA: 3.31",
+    "modules": "",
+    "order": 1
+  },
+  {
+    "id": "edu-3",
+    "icon": "fa-university",
+    "year": "2023",
+    "title": "Bachelor's (BA) in Islamic Studies",
+    "institution": "Govt. Titumir College",
+    "grade": "CGPA: 3.28",
+    "modules": "",
+    "order": 2
+  },
+  {
+    "id": "edu-4",
+    "icon": "fa-school",
+    "year": "2019",
+    "title": "HSC (Alim)",
+    "institution": "M.U.M.I.B.K Madrasah",
+    "grade": "GPA: 3.64",
+    "modules": "",
+    "order": 3
+  },
+  {
+    "id": "edu-5",
+    "icon": "fa-school",
+    "year": "2017",
+    "title": "SSC (Dakhil)",
+    "institution": "M.U.M.I.B.K Madrasah",
+    "grade": "GPA: 4.39",
+    "modules": "",
+    "order": 4
+  }
+]

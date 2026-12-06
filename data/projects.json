@@ -1,0 +1,52 @@
+[
+  {
+    "id": "proj-2",
+    "title": "Windows Server Enterprise Infrastructure",
+    "description": "Built an enterprise-style Windows Server environment around Active Directory, DNS, DHCP and IPAM.\n\n• Deployed AD DS with multiple domain controllers\n• Configured DNS and DHCP for centralized management\n• Implemented IPAM for IP address tracking\n• Created Group Policies for security compliance",
+    "tags": "AD DS|DNS|DHCP|IPAM|GPO",
+    "link": "https://drive.google.com/drive/folders/1plPTuzWWFviz857Q5As0ReIN_dhv-18Z",
+    "order": 0,
+    "hidden": false,
+    "updatedAt": "2026-10-20T16:21:25.620Z"
+  },
+  {
+    "id": "proj-1",
+    "title": "Departmental VLAN Network Design",
+    "description": "Designed departmental segmentation and secure inter-VLAN communication using switching, routing and access-control concepts.\n\n• Configured VLANs for multiple departments\n• Implemented inter-VLAN routing with Router-on-a-Stick\n• Applied ACLs for security between departments\n• Documented network topology and addressing plan",
+    "tags": "VLAN|Inter-VLAN|ACL|Switching",
+    "link": "https://drive.google.com/drive/folders/1a1F3aug9Z_MzSnzR7mCi1xovINlfr1Of",
+    "order": 1,
+    "hidden": false,
+    "updatedAt": "2026-10-20T16:22:39.948Z"
+  },
+  {
+    "id": "proj-3",
+    "title": "Redundant DNS with Master-Slave Replication",
+    "description": "Implemented a redundant DNS architecture on Red Hat Linux with master/slave replication for service resilience.\n\n• Configured BIND DNS server on RHEL\n• Set up master-slave replication\n• Tested failover scenarios\n• Documented configuration and troubleshooting steps",
+    "tags": "RHEL|BIND|DNS|High Availability",
+    "link": "https://drive.google.com/drive/folders/1pjFhPCacW7A_CGconpFv30NCHey-BpOP",
+    "order": 2,
+    "hidden": false,
+    "updatedAt": "2026-10-20T16:13:33.956Z"
+  },
+  {
+    "id": "proj-4",
+    "title": "Linux Mail Server with Backup & Recovery",
+    "description": "Built a Red Hat Linux mail-server environment with backup and recovery considerations for continuity.\n\n• Deployed Postfix and Dovecot\n• Configured SMTP relay with authentication\n• Implemented automated backup scripts\n• Tested recovery procedures",
+    "tags": "Postfix|Dovecot|Backup|RHEL",
+    "link": "https://drive.google.com/drive/folders/17oVYQgefKVsX3L40TJ_hk2CphI0TeUBk",
+    "order": 3,
+    "hidden": false,
+    "updatedAt": "2026-10-20T16:18:41.953Z"
+  },
+  {
+    "id": "proj-5",
+    "title": "Secure Samba File Sharing",
+    "description": "Configured secure network file sharing on Red Hat Linux with permissions and access-control considerations.\n\n• Deployed Samba server on RHEL\n• Configured user-level access controls\n• Integrated with Windows Active Directory\n• Implemented audit logging",
+    "tags": "Samba|SMB|RHEL|File Sharing",
+    "link": "https://drive.google.com/drive/folders/1BXhLCJzgNg0n0Bphhuywv_G2ef0y0Nkf",
+    "order": 4,
+    "hidden": false,
+    "updatedAt": "2026-10-20T16:15:47.771Z"
+  }
+]
